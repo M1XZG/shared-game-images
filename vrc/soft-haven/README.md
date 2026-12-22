@@ -2,7 +2,8 @@ This folder has photos and images used in my `Soft Haven` world
 
 ## Spawn credits
 
-The wall shows [assets.json](assets.json) in file order, four entries per page.
+The wall shows [assets.json](assets.json) in file order. The taller board fits
+eight entries per page and adds pages automatically, up to 200 entries.
 Edit the list through a pull request. Keep `name`, `by` and `url` as plain text.
 Use an HTTPS link or `""` for a credit without a link. Keep names under 41
 characters, creator lines under 61 and URLs under 101. Keep the pool lamp
