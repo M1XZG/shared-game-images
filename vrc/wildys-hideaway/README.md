@@ -1,6 +1,9 @@
 This folder has photos and images used in my `Wildy's Hideaway` world (it replaces `vrc/soft-haven/`,
 which stays only until the next world upload is live)
 
+Both folders are in `world-list.txt` during the switch, so the live world's posters keep
+rotating. When `vrc/soft-haven/` is deleted, remove its line from `world-list.txt` too.
+
 ## Spawn credits
 
 The wall shows [assets.json](assets.json) in file order. The taller board fits
