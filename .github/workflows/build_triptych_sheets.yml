@@ -1,0 +1,53 @@
+name: Build triptych sheets
+
+# Rebuilds the packed OniFanz triptych sheets for Wildy's Hideaway whenever one of the
+# single images or the script changes, then redeploys Pages so the world sees them.
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'image-pool/special-posters/OniFanz/**'
+      - 'scripts/build_triptych_sheets.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: triptych-sheets
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install Pillow
+        run: pip install -r scripts/requirements.txt
+      - name: Build sheets
+        run: python3 scripts/build_triptych_sheets.py
+      - name: Commit changed sheets
+        id: commit
+        run: |
+          if git diff --quiet -- vrc/wildys-hideaway/triptychs && [ -z "$(git ls-files --others --exclude-standard vrc/wildys-hideaway/triptychs)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add vrc/wildys-hideaway/triptychs
+          git commit -m "Rebuild OniFanz triptych sheets"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # Pushes made with the workflow token don't start other workflows, so ask Pages directly.
+      - name: Redeploy Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

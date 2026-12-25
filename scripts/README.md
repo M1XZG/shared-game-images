@@ -100,3 +100,19 @@ This script automates the replacement of poster images for a set of VRChat world
 - The script ensures no duplicate images within a world and tries to avoid reusing the same image for a poster.
 - It provides debug output for traceability and error handling.
 - The script is intended to be run from the repository root.
+
+## build_triptych_sheets.py
+
+Packs each OniFanz triptych in Wildy's Hideaway into one sheet in
+`vrc/wildys-hideaway/triptychs/`, so the world makes one download per triptych instead of
+three. The "Build triptych sheets" workflow runs it whenever an image in
+`image-pool/special-posters/OniFanz/` changes, commits the new sheets and redeploys Pages.
+To run it by hand from the repository:
+
+```bash
+python3 scripts/build_triptych_sheets.py
+```
+
+Each panel is fitted to 678 x 1004 pixels with a 2-pixel border copied from its edge, giving
+a 2046 x 1008 sheet. The world's `SoftHavenTriptychBuilder` uses the same layout, so change
+both together.
