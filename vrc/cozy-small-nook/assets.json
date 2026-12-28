@@ -8,5 +8,8 @@
   {"name":"Alice's Adventures in Wonderland","by":"Lewis Carroll","url":"https://www.gutenberg.org/ebooks/11"},
   {"name":"Book catalogue and digital editions","by":"Project Gutenberg and its volunteers","url":"https://www.gutenberg.org/browse/scores/top"},
   {"name":"VRChat Worlds SDK and UdonSharp","by":"VRChat","url":"https://creators.vrchat.com/worlds/"},
+  {"name":"Portable VRChat Panel v2.1","by":"MyroP","url":"https://github.com/MyroG/Portable-Panel"},
+  {"name":"Rain (loopable)","by":"Ylmir (CC0)","url":"https://opengameart.org/content/rain-loopable"},
+  {"name":"Rain + Long Thunder","by":"WuxiaScrub (CC0)","url":"https://opengameart.org/content/rain-long-thunder"},
   {"name":"World and playlist selection","by":"Wild Wanderer","url":"https://wildwanderer-vr.com/"}
 ]
